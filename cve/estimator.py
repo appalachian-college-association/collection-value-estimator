@@ -28,6 +28,13 @@ def _pct(part, whole):
 
 
 class LibraryCollectionAnalyzer:
+    """Analyze a prepped library inventory and estimate the collection's total value.
+
+    Loads the cleaned file from cve.prep_inventory, then reports on collection
+    structure and cost data, estimates total value, and writes charts and a
+    summary report.
+    """
+
     def __init__(self, file_path, delimiter="|"):
         """
         Initialize the analyzer with a cleaned inventory file.
@@ -344,6 +351,15 @@ class LibraryCollectionAnalyzer:
 
 
 def main(argv=None):
+    """Run the estimator from the command line.
+
+    Args:
+        argv (list[str]): Arguments to parse (default: sys.argv[1:])
+
+    Returns:
+        tuple of (analyzer, results), where results is the dict from
+        estimate_collection_value() or None when there is no cost data.
+    """
     parser = argparse.ArgumentParser(
         prog="python -m cve.estimator",
         description="Estimate total collection value from a prepped inventory file.",
